@@ -13,7 +13,18 @@ calculateBtn.addEventListener("click", function () {
   if (kmText === "" || km < 0) {
 	message.textContent = "Please enter km.";
 	return;
-}
-	console.log(transport, km, diet);
+		}
+		let transportFactor = 0;
+		if (transport === "car") {
+			transportFactor = 0.17;
+		} else if (transport === "bus") {
+			transportFactor = 0.10;
+		} else if (transport === "train") {
+			transportFactor = 0.04;
+		} else {
+			transportFactor = 0;
+		}
+	console.log(transportFactor);
 });
+
 
