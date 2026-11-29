@@ -2,6 +2,7 @@
 
 const calculateBtn = document.getElementById("calculateBtn");
 const message = document.getElementById("result");
+const tipBox = document.getElementById("tip");
 
 
 calculateBtn.addEventListener("click", function () {
@@ -13,6 +14,7 @@ calculateBtn.addEventListener("click", function () {
   
   if (kmText === "" || km < 0) {
 	message.textContent = "Please enter km.";
+	tipBox.textContent = "";
 	return;
 		}
 		let transportFactor = 0;
@@ -40,6 +42,12 @@ calculateBtn.addEventListener("click", function () {
 		const total = transportCO2 + dietCO2;
 		const rounded = total.toFixed(1);
 		message.textContent = rounded + " kg CO2 a week";
+		
+		if (total > 60) {
+			tipBox.textContent = "Try taking the bus or train more often.";
+		} else if (total > 40) {
+			tipBox.textContent = "Try not eating meat for a day.";
+		} else {
+			tipBox.textContent = "Nice one, you're doing well.";
+		}
 });
-
-
