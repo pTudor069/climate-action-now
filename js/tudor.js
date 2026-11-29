@@ -3,6 +3,7 @@
 const calculateBtn = document.getElementById("calculateBtn");
 const message = document.getElementById("result");
 
+
 calculateBtn.addEventListener("click", function () {
   const transport  = document.getElementById("transport").value;
   const kmText = document.getElementById("km").value;
@@ -36,8 +37,9 @@ calculateBtn.addEventListener("click", function () {
 		} else {
 			dietCO2 = 20;
 		}
-		
-	console.log(transportFactor, transportCO2, dietCO2);
+		const total = transportCO2 + dietCO2;
+		const rounded = total.toFixed(1);
+		message.textContent = rounded + " kg CO2 a week";
 });
 
 
