@@ -25,7 +25,19 @@ calculateBtn.addEventListener("click", function () {
 			transportFactor = 0;
 		}
 		const transportCO2 = km * transportFactor;
-	console.log(transportFactor, transportCO2);
+		
+		let dietCO2 = 0;
+		if (diet === "meat") {
+			dietCO2 = 50;
+		} else if (diet === "somemeat") {
+			dietCO2 = 39;
+		} else if (diet === "vegetarian") {
+			dietCO2 = 27;
+		} else {
+			dietCO2 = 20;
+		}
+		
+	console.log(transportFactor, transportCO2, dietCO2);
 });
 
 
