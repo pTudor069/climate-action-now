@@ -24,7 +24,8 @@ calculateBtn.addEventListener("click", function () {
 		} else {
 			transportFactor = 0;
 		}
-	console.log(transportFactor);
+		const transportCO2 = km * transportFactor;
+	console.log(transportFactor, transportCO2);
 });
 
 
